@@ -369,7 +369,7 @@ h1,h2{font-family:"Nunito",system-ui,-apple-system,sans-serif;font-weight:900;le
 <div class="gate" style="padding-top:22px">
 <div class="msg-card">
 <p>Coração pedindo <em>uma pausa?</em></p>
-<p>16 perguntas rápidas. Bater o olho, clicar.</p>
+<p>16 perguntas selecionadas por Deus para você</p>
 </div>
 <div class="gate-btns">
 <button class="cta green" onclick="gateYes()">Sim, quero começar <svg fill="none" stroke="currentColor" stroke-width="2.4" viewbox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button>
@@ -444,15 +444,11 @@ h1,h2{font-family:"Nunito",system-ui,-apple-system,sans-serif;font-weight:900;le
 <p class="story-lead">21 dias. 5 minutos por dia. Orações e passagens da Bíblia.</p>
 <div class="scarcity-note">Esta página sai do ar em <strong class="cd48">48:00:00</strong>.</div>
 <div class="story-checkout" id="checkoutArea">
-<p class="eyebrow">ORAÇÕES OCULTAS DA BÍBLIA</p>
-<h2>R$ 39,90</h2>
-<p>Pix ou cartão.</p>
+<p class="eyebrow">SUA DECISÃO</p>
+<h2>Você está preparado para receber as benção de Deus?</h2>
 <a class="cta green pulsing" href="https://pay.cakto.com.br/xupkdbp_1437067" id="checkoutBtn" onclick="return checkoutClick(event)" style="margin-top:16px">
-      Quero começar agora
-      <span class="cta-badge">Ver oferta</span>
+      Sim, quero receber
 </a>
-<p class="locked-note" id="checkoutNote">Veja tudo no checkout antes de concluir.</p>
-<p class="checkout-disclaimer">Recurso de estudo e reflexão.</p>
 </div>
 <button class="back-btn" onclick="showScreen('screen-confirm')" style="margin:22px auto 0;display:block">← Voltar</button>
 </div>
@@ -623,7 +619,7 @@ function showScreen(id){
 function esc(s){ return String(s||''); }
 
 /* ---------- Confirmação inicial ---------- */
-function gateYes(){ track('gate_sim'); startQuiz(); }
+function gateYes(){ track('gate_sim'); if(window.startBgMusic) window.startBgMusic(); startQuiz(); }
 function gateNo(){ track('gate_nao'); showScreen('screen-gate-no'); }
 
 function startQuiz(){ state.step=0; track('quiz_iniciado', {angulo:state.angulo}); renderStep(); showScreen('screen-quiz'); }
@@ -772,7 +768,9 @@ function checkoutClick(e){
   var started=false;
   function start(){ if(started) return; started=true; var pr=a.play(); if(pr&&pr.catch) pr.catch(function(){}); }
   document.addEventListener('pointerdown', start, {once:true});
+  document.addEventListener('touchstart', start, {once:true});
   document.addEventListener('click', start, {once:true});
+  window.startBgMusic = start;
 })();
 </script>
 
