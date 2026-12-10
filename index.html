@@ -788,7 +788,7 @@ function checkoutClick(e){
   var a=document.getElementById('bgMusic');
   var btn=document.getElementById('musicToggle');
   if(!a||!btn) return;
-  a.volume=0.10; a.loop=true;
+  a.volume=0.04; a.loop=true;
   var started=false;
   function start(){ if(started) return; started=true; var pr=a.play(); if(pr&&pr.catch) pr.catch(function(){}); }
   document.addEventListener('pointerdown', start, {once:true});
